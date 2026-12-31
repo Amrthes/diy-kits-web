@@ -14,23 +14,11 @@ const NAV_LINKS = [
 export function EgrootsLogo({ dark = false }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#56A61D]/25 bg-[#F2F7EB] p-1">
-        <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" fill="#1E3F16" />
-          <path
-            d="M20 31V18M20 22l-5-4M20 20l5-4M20 15l-3-4M20 15l3-4"
-            stroke="#8CE03B"
-            strokeWidth="2"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <circle cx="15" cy="18" r="1.8" fill="#8CE03B" />
-          <circle cx="25" cy="16" r="1.8" fill="#8CE03B" />
-          <circle cx="17" cy="11" r="1.6" fill="#8CE03B" />
-          <circle cx="23" cy="11" r="1.6" fill="#8CE03B" />
-          <circle cx="20" cy="9.5" r="1.8" fill="#FFFFFF" />
-        </svg>
-      </div>
+      <img
+        src="/images/egroots-logo.jpg"
+        alt="E-GROOTS Logo"
+        className="h-10 w-10 shrink-0 rounded-full object-cover"
+      />
       <div className="leading-none">
         <div
           className={`font-display text-base font-black tracking-tight ${

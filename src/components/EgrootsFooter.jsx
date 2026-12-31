@@ -21,26 +21,13 @@ export default function EgrootsFooter() {
             <div className="lg:col-span-4">
               <Link
                 to="/"
-                className="inline-flex flex-col items-center justify-center rounded-2xl bg-white px-4 py-3 text-center shadow-sm"
+                className="inline-flex items-center justify-center rounded-2xl bg-white p-2.5 shadow-sm"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F7EB] p-1">
-                  <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
-                    <circle cx="20" cy="20" r="18" fill="#1E3F16" />
-                    <path
-                      d="M20 31V18M20 22l-5-4M20 20l5-4M20 15l-3-4M20 15l3-4"
-                      stroke="#8CE03B"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                    <circle cx="15" cy="18" r="1.8" fill="#8CE03B" />
-                    <circle cx="25" cy="16" r="1.8" fill="#8CE03B" />
-                    <circle cx="20" cy="9.5" r="1.8" fill="#FFFFFF" />
-                  </svg>
-                </div>
-                <span className="mt-1 font-display text-xs font-bold tracking-wide text-[#23140D]">
-                  E-GROOTS
-                </span>
+                <img
+                  src="/images/egroots-logo.jpg"
+                  alt="E-GROOTS"
+                  className="h-16 w-16 rounded-xl object-contain"
+                />
               </Link>
 
               <p className="mt-5 max-w-xs text-xs leading-relaxed text-white/70">
