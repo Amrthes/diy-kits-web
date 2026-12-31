@@ -28,8 +28,8 @@ export default function Header() {
   }, [totalCount]);
 
   const handleSectionLink = (sectionId) => {
-    if (location.pathname !== '/') {
-      navigate('/', { state: { scrollTo: sectionId } });
+    if (location.pathname !== '/behind-robotics') {
+      navigate('/behind-robotics', { state: { scrollTo: sectionId } });
       return;
     }
     const el = document.getElementById(sectionId);
@@ -39,10 +39,10 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#101828]/6 bg-[#FFF8EE]/90 backdrop-blur-md">
+    <header className="border-b border-[#101828]/6 bg-[#FFF8EE]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link
-          to="/"
+          to="/behind-robotics"
           className="flex shrink-0 items-center gap-2 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A0A]"
         >
           <img

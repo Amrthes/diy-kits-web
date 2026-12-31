@@ -1,12 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --color-cream: #FFF8EE;
   --color-orange: #FF5A0A;
   --color-yellow: #FFC800;
   --color-navy: #101828;
+  --color-espresso: #23140D;
+  --color-leaf: #56A61D;
+  --color-leaf-bright: #65B724;
+  --color-sage: #F2F7EB;
 }
 
 @layer base {
@@ -16,8 +20,9 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #FFF8EE;
-    color: #101828;
+    background-color: #FFFFFF;
+    color: #23140D;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, .font-display {
@@ -28,11 +33,31 @@
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
@@ -75,7 +100,26 @@
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.text-outline-green {
+  color: transparent;
+  -webkit-text-stroke: 1.4px #65B724;
 }
 
 .animate-badge-pop {
@@ -96,6 +140,8 @@
   }
 
   .animate-fade-up,
+  .animate-page-enter,
+  .animate-marquee,
   .animate-badge-pop,
   .animate-toast-in,
   .animate-highlight-pulse {

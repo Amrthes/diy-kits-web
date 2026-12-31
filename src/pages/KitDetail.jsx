@@ -16,7 +16,7 @@ export default function KitDetail({ onShowToast }) {
     return (
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
         <Link
-          to="/"
+          to="/behind-robotics"
           className="inline-flex items-center gap-2 font-display text-sm font-semibold text-[#101828] transition-colors hover:text-[#FF5A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A0A]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -31,7 +31,7 @@ export default function KitDetail({ onShowToast }) {
             We couldn&apos;t find a robot kit matching that link.
           </p>
           <Link
-            to="/"
+            to="/behind-robotics"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#FF5A0A] px-5 py-2.5 font-display text-sm font-semibold text-white transition-colors hover:bg-[#E04800]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -54,7 +54,7 @@ export default function KitDetail({ onShowToast }) {
   return (
     <div className="mx-auto max-w-[1200px] animate-fade-up px-4 pt-6 pb-20 sm:px-6 sm:pt-8 lg:px-8">
       <Link
-        to="/"
+        to="/behind-robotics"
         className="inline-flex items-center gap-2 rounded-full py-1 font-display text-sm font-semibold text-[#101828] transition-colors hover:text-[#FF5A0A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A0A]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />

@@ -1,126 +1,133 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { CheckCircle2, X } from 'lucide-react';
-import { KITS } from './data/kits';
 import { BenchProvider } from './context/BenchContext';
+import EgrootsNavbar from './components/EgrootsNavbar';
+import EgrootsFooter from './components/EgrootsFooter';
 import Header from './components/Header';
-import Hero from './components/Hero';
-import SearchBar from './components/SearchBar';
-import KitGrid from './components/KitGrid';
-import LandingHero from './components/LandingHero';
-import WhyBehind from './components/WhyBehind';
-import LearningCards from './components/LearningCards';
-import BuildGuideCenter from './components/BuildGuideCenter';
-import PreorderSection from './components/PreorderSection';
-import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import BenchDrawer from './components/BenchDrawer';
 import PreorderModal from './components/PreorderModal';
+import EgrootsHome from './pages/EgrootsHome';
+import BehindRoboticsPage from './pages/BehindRoboticsPage';
 import KitDetail from './pages/KitDetail';
+import {
+  AboutPage,
+  ContactPage,
+  InstitutionsPage,
+  ProductDetailPage,
+  ProductsPage,
+  ProjectsPage,
+  ServicesPage,
+} from './pages/EgrootsSubpages';
+
+function useSmoothWheelScroll() {
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    let currentY = window.scrollY;
+    let targetY = window.scrollY;
+    let rafId = null;
+
+    const getMaxScroll = () =>
+      Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    const animate = () => {
+      const diff = targetY - currentY;
+      if (Math.abs(diff) < 0.6) {
+        currentY = targetY;
+        window.scrollTo({ top: currentY, behavior: 'instant' });
+        rafId = null;
+        return;
+      }
+      currentY += diff * 0.1;
+      window.scrollTo({ top: currentY, behavior: 'instant' });
+      rafId = requestAnimationFrame(animate);
+    };
+
+    const onWheel = (e) => {
+      // Allow native scroll inside drawers, modals, textareas, or custom scrollable areas
+      const target = e.target;
+      if (
+        target instanceof HTMLElement &&
+        target.closest('textarea, select, [data-native-scroll], .overflow-y-auto')
+      ) {
+        return;
+      }
+      if (e.ctrlKey || e.metaKey) return;
+
+      e.preventDefault();
+      if (rafId === null) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+      targetY = Math.min(getMaxScroll(), Math.max(0, targetY + e.deltaY));
+      if (rafId === null) {
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+
+    const onScrollSync = () => {
+      if (rafId === null) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('scroll', onScrollSync, { passive: true });
+
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('scroll', onScrollSync);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, []);
+}
 
 function ScrollHandler() {
-  const { pathname, state } = useLocation();
+  const { pathname, hash, state } = useLocation();
 
   useEffect(() => {
-    if (pathname === '/' && state?.scrollTo) {
+    if (state?.scrollTo) {
       const targetId = state.scrollTo;
       const timer = setTimeout(() => {
         const el = document.getElementById(targetId);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-      }, 60);
+      }, 80);
+      return () => clearTimeout(timer);
+    }
+
+    if (hash) {
+      const id = hash.replace('#', '');
+      const timer = setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 80);
       return () => clearTimeout(timer);
     }
 
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname, state]);
+  }, [pathname, hash, state]);
 
   return null;
 }
 
-function LandingPage({ onShowToast }) {
-  const [searchInput, setSearchInput] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
-  const [activeFilter, setActiveFilter] = useState('all');
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedQuery(searchInput.trim().toLowerCase());
-    }, 180);
-    return () => clearTimeout(timer);
-  }, [searchInput]);
-
-  const filteredKits = useMemo(() => {
-    return KITS.filter((kit) => {
-      const matchesFilter =
-        activeFilter === 'all' || kit.category === activeFilter;
-
-      if (!matchesFilter) return false;
-      if (!debouncedQuery) return true;
-
-      return (
-        kit.name.toLowerCase().includes(debouncedQuery) ||
-        kit.description.toLowerCase().includes(debouncedQuery)
-      );
-    });
-  }, [activeFilter, debouncedQuery]);
-
-  const handleResetFilters = () => {
-    setSearchInput('');
-    setDebouncedQuery('');
-    setActiveFilter('all');
-  };
-
-  return (
-    <>
-      {/* Landing Hero */}
-      <LandingHero />
-
-      {/* Demo catalog strip */}
-      <div className="border-y border-[#101828]/10 bg-[#101828] py-3 text-center text-[10px] font-bold tracking-[0.22em] text-white/80 uppercase">
-        Demo catalog · every price is editable · currently shown as price on request
-      </div>
-
-      {/* 1. Catalog Section (Cream) */}
-      <section id="diy-kits" className="bg-[#FFF8EE] pb-20">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <Hero visibleCount={filteredKits.length} />
-
-          <SearchBar
-            searchQuery={searchInput}
-            onSearchChange={setSearchInput}
-            activeFilter={activeFilter}
-            onFilterChange={setActiveFilter}
-          />
-
-          <KitGrid kits={filteredKits} onResetFilters={handleResetFilters} />
-        </div>
-      </section>
-
-      {/* 2. Why Behind Robotics? Section (Cream) */}
-      <WhyBehind />
-
-      {/* 3. From Curiosity to Capability Section (White) */}
-      <LearningCards />
-
-      {/* 4. Build Guide Center Section (Cream) */}
-      <BuildGuideCenter onShowToast={onShowToast} />
-
-      {/* 5. Pre-order Section (Yellow) */}
-      <PreorderSection
-        selectedKitName="Motorized Snail"
-        onShowToast={onShowToast}
-      />
-
-      {/* 6. FAQ Section (Cream) */}
-      <FAQ />
-    </>
-  );
-}
-
 function AppShell() {
+  useSmoothWheelScroll();
   const [toastMessage, setToastMessage] = useState('');
+  const { pathname } = useLocation();
+  const isBehindRobotics =
+    pathname.startsWith('/behind-robotics') || pathname.startsWith('/kit/');
 
   useEffect(() => {
     if (!toastMessage) return;
@@ -129,42 +136,56 @@ function AppShell() {
   }, [toastMessage]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFF8EE] text-[#101828]">
+    <div
+      className={`flex min-h-screen flex-col ${
+        isBehindRobotics
+          ? 'bg-[#FFF8EE] text-[#101828]'
+          : 'bg-white text-[#23140D]'
+      }`}
+    >
       <ScrollHandler />
-      <Header />
+      <EgrootsNavbar />
+
+      {isBehindRobotics && <Header />}
 
       <main className="flex-1">
         <Routes>
+          <Route path="/" element={<EgrootsHome />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/products/:slug" element={<ProductDetailPage />} />
+          <Route path="/institutions" element={<InstitutionsPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
           <Route
-            path="/"
-            element={<LandingPage onShowToast={setToastMessage} />}
+            path="/contact"
+            element={<ContactPage onShowToast={setToastMessage} />}
+          />
+          <Route
+            path="/behind-robotics"
+            element={<BehindRoboticsPage onShowToast={setToastMessage} />}
           />
           <Route
             path="/kit/:id"
             element={<KitDetail onShowToast={setToastMessage} />}
           />
-          <Route
-            path="*"
-            element={<KitDetail onShowToast={setToastMessage} />}
-          />
+          <Route path="*" element={<EgrootsHome />} />
         </Routes>
       </main>
 
-      {/* 8. Footer (Dark Navy) */}
-      <Footer />
+      {isBehindRobotics ? <Footer /> : <EgrootsFooter />}
 
       <BenchDrawer />
-
       <PreorderModal onSuccess={(msg) => setToastMessage(msg)} />
 
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="animate-toast-in fixed right-4 bottom-4 z-50 flex items-center gap-3 rounded-2xl bg-[#101828] px-5 py-3.5 text-sm font-medium text-white shadow-xl sm:right-6 sm:bottom-6"
+          className="animate-toast-in fixed right-4 bottom-4 z-50 flex items-center gap-3 rounded-2xl bg-[#23140D] px-5 py-3.5 text-sm font-medium text-white shadow-xl sm:right-6 sm:bottom-6"
         >
           <CheckCircle2
-            className="h-5 w-5 shrink-0 text-[#FFC800]"
+            className="h-5 w-5 shrink-0 text-[#74C427]"
             aria-hidden="true"
           />
           <span>{toastMessage}</span>
